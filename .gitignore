@@ -1,0 +1,14 @@
+# Node 依赖（clone 后请运行 npm install）
+node_modules/
+
+# 本地生成的数据与报告
+*.xlsx
+*.tmp
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Kiro skill 投影文件（运行时自动生成）
+.agents-skill-projection.json
