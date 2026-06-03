@@ -8,36 +8,34 @@
 - 多渠道搜索候选实体（本地黄页、B2B 目录、商业登记、官网、社交媒体等）。
 - 目标对象可泛化：不局限于经销商，按任务指定 target 类型。
 - 两个用户确认节点（候选清单 → 联系人完整度复核）后再深挖联系人。
-- 通过 `generate-excel.js` 输出 Excel，支持默认列或自定义表头。
+- 末尾通过 `generate-excel.js` 输出 Excel，支持默认列或自定义表头。
 - 全程中文交流（含过程说明），专有名词（公司名/人名/地址/品牌/域名/邮箱）保留原文。
 
-## 依赖
-- Node.js
-- [exceljs](https://www.npmjs.com/package/exceljs)
+## 作为 Skill 使用（主要方式）
+1. 把本目录放进代理的 skills 目录（Kiro CLI 为 `~/.kiro/skills/contact-finder`）。
+2. 在本目录运行 `npm install`，装好生成 Excel 所需依赖。
+3. 用自然语言提出需求，例如「帮我找瑞士畜牧设备经销商的关键联系人，整理成 Excel」。代理会读取 `SKILL.md`，自动完成 **搜索 → 确认 → 深挖 → 生成 Excel** 流程，并在两个节点暂停让你确认。
+
+## 单独运行 Excel 脚本（可选）
+通常由代理在流程末尾自动调用；也可手动生成：
 
 ```bash
-npm install
+node generate-excel.js --data-file <data>.json --output <out>.xlsx
+# 或用 --data "<JSON 字符串>"；可加 --sheet <名称> 指定工作表名
 ```
 
-## 使用
-1. 安装依赖：`npm install`
-2. 准备数据 JSON（字段/表头定义见 `SKILL.md` 的「Excel Generation」一节）。
-3. 生成 Excel：
-   ```bash
-   node generate-excel.js --data-file <data>.json --output <out>.xlsx
-   ```
-   也可直接用 `--data "<JSON 字符串>"`，并可用 `--sheet <名称>` 指定工作表名。
+数据 JSON 支持两种格式：
+- **默认列**：数组，字段 `country / company / website / address / contactName / contactTitle / contactPhone / contactEmail / background`。
+- **自定义表头**：对象 `{ "columns": [{ "header", "field", "width" }], "rows": [...] }`，行内按 `field` 取值，缺失自动填「待补充」。
 
-### 数据格式
-- **默认列**：JSON 为数组，字段 `country / company / website / address / contactName / contactTitle / contactPhone / contactEmail / background`。
-- **自定义表头**：JSON 为对象 `{ "columns": [{ "header", "field", "width" }], "rows": [...] }`，行内按 `field` 取值，缺失自动填「待补充」。
+## 依赖
+- Node.js + [exceljs](https://www.npmjs.com/package/exceljs)（`npm install` 安装）
 
 ## 目录结构
-- `SKILL.md` — Skill 定义、搜索流程与字段规范。
-- `generate-excel.js` — Excel 生成脚本（基于 exceljs，支持自定义表头）。
+- `SKILL.md` — Skill 定义、搜索流程与字段规范（代理实际读取的文件）。
+- `generate-excel.js` — Excel 生成脚本（支持自定义表头）。
 - `package.json` / `package-lock.json` — 依赖清单。
 
 ## 说明
-- 这是通用 Skill；`SKILL.md` 中涉及的 Playwright / MCP 配置片段以 Kiro CLI 为例，其他代理运行时请按各自方式配置浏览器工具。
-- `SKILL.md` 中出现的绝对路径（如 `C:\Users\...`）为作者本机示例，clone 后请按自身环境调整。
-- 生成的数据 JSON 与 Excel 通常放在各自的工作区目录，不随本仓库提交。
+- 通用 Skill；`SKILL.md` 中浏览器自动化（如 Playwright MCP）为**可选增强**，用于抓取 JS 渲染页面，具体配置按所用 AI 代理而定。
+- 生成的数据 JSON 与 Excel 通常放在各自的工作区目录，不随本仓库提交（`.gitignore` 已忽略 `*.xlsx` 与 `node_modules/`）。
