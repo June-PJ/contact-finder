@@ -52,6 +52,15 @@ Input → Capability Check → Search → Confirm → Deep Dive → Confirm → 
 
 > 经验：内置搜索拿不到目标地区结果时，**优先升级到浏览器自动化 MCP**，而不是反复重试内置搜索或填猜测数据。
 
+**当以上手段都不可用时（既无内置搜索、也无浏览器 MCP）**
+
+不要擅自静默安装，也不要编造数据。先告知用户当前环境缺少可用检索能力，给出**可选**的安装/配置引导，经用户确认后再执行：
+
+- 安装 Playwright（Node 环境）：`npm i -D playwright`，再 `npx playwright install chromium`
+- 或在所用 agent 的 MCP 配置中登记浏览器 MCP（如 Playwright MCP）；登记后通常需重启 host 才生效（具体方式按各 agent 文档）。
+
+> 安装浏览器属重操作（下载数百 MB、改动环境、可能需要权限），必须用户知情同意。仍无法联网检索时，退而求其次：请用户手动提供目录页 URL 或导出的页面内容交由 skill 解析，或仅整理用户已有线索。
+
 ### Step-by-step Flow
 
 ```
