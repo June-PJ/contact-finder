@@ -37,5 +37,5 @@ node generate-excel.js --data-file <data>.json --output <out>.xlsx
 - `package.json` / `package-lock.json` — 依赖清单。
 
 ## 说明
-- 通用 Skill；`SKILL.md` 中浏览器自动化（如 Playwright MCP）为**可选增强**，用于抓取 JS 渲染页面，具体配置按所用 AI 代理而定。
+- 通用 Skill、**平台无关**，不假设内置检索一定可用：`SKILL.md` 内置「检索能力与网络降级」——当 `web_search`/`web_fetch` 缺失或受限（超时、地域重定向、沙箱网络隔离、JS 渲染）时，自动降级到**浏览器自动化 MCP**（如 Playwright MCP）走真实浏览器检索。具体配置按所用 AI 代理而定。
 - 生成的数据 JSON 与 Excel 通常放在各自的工作区目录，不随本仓库提交（`.gitignore` 已忽略 `*.xlsx` 与 `node_modules/`）。
